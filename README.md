@@ -14,7 +14,6 @@ It links out to the full dashboard (`ecm-atlas-dashboard`).
 | `data/evidence.json` | every number on the page, inlined into `index.html` at build time |
 | `tools/make_evidence.py` | extracts `data/evidence.json` from the sibling repositories (read-only) |
 | `build.py` | `template.html` + `data/evidence.json` → `index.html` |
-| `archive/` | the original placeholder mockup (template, generator, synthetic data), kept for reference |
 
 ```bash
 ../ecm-atlas-data/env/bin/python tools/make_evidence.py   # after an atlas rebuild
