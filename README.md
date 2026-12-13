@@ -3,7 +3,7 @@
 The landing page for the ECM Aging Atlas: how the extracellular matrix changes with age
 across organs. It is a single HTML file plus one JSON file of data. There is no framework
 and no build step at view time, and it works from `file://` as well as from GitHub Pages.
-It links out to the full dashboard (`ecm-atlas-dashboard`).
+It links out to the full dashboard (`ecm-atlas-dashboard`) at https://atlas.matrix-bio.tech/.
 
 ## Files
 
