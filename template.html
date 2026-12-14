@@ -732,7 +732,7 @@ $('#orgs').innerHTML = ST.map((s, i) => { const o = OR[s.id], tot = o.up + o.dow
 /* ---------- sources ---------- */
 $('#refs').innerHTML = ST.map(s => `<li><b>${esc(s.organ)}</b> <span>(${sp(s).toLowerCase()})</span> — ${esc(s.author)} et al. ${s.year}, <i>${esc(s.journal || '')}</i>${s.doi ? ` · <a href="https://doi.org/${esc(s.doi)}">doi</a>` : ''}</li>`).join('');
 $('#mfine').textContent = `Fold changes are typical within a study and are not meant to be compared between organs. The intervertebral disc study sampled many sites from one young and one old donor, so it is a strong pattern but a single pair of people.`;
-$('#foot').innerHTML = `The ECM Aging Atlas · ${NS} studies · <i>Homo sapiens</i> matrisome list (rev. 2014) from <a href="https://sites.google.com/uic.edu/matrisome/">The Matrisome Portal</a> (Naba et al. 2012) · detection coverage from MatrisomeDB 2.0 (Shao et al. 2023).<br><br>Created by Rakhan Aimbetov.<br><br><a href="#top">Back to top</a>`;
+$('#foot').innerHTML = `The ECM Aging Atlas · ${NS} studies · <i>Homo sapiens</i> matrisome list (rev. 2014) from <a href="https://sites.google.com/uic.edu/matrisome/">The Matrisome Portal</a> (Naba et al. 2012) · detection coverage from MatrisomeDB 2.0 (Shao et al. 2023).<br><br>Built by <a href="https://www.linkedin.com/in/raimbetov/">Rakhan Aimbetov</a>.<br><br><a href="#top">Back to top</a>`;
 
 reveal();
 }
