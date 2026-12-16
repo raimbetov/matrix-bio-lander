@@ -69,6 +69,9 @@ sym2cat = dict(zip(hm['Gene Symbol'], hm['Matrisome Category']))
 
 # ------------------------------------------------------------ 2. studies
 e = pd.read_csv(os.path.join(ATLAS, '04-data-merged', 'ecm_atlas_ecm_only.csv'), low_memory=False)
+# Ortholog_Key is uppercased; the human list is not always (C17orf58). Use the list's own spelling.
+human_spelling = {s.upper(): s for s in hm['Gene Symbol']}
+e['Ortholog_Key'] = e['Ortholog_Key'].map(lambda k: human_spelling.get(str(k).upper(), k))
 e['Is_Plasma'] = e['Is_Plasma'].astype(str).str.lower().eq('true')
 full_counts = {}
 for f in glob.glob(os.path.join(ATLAS, '03-data-final', '*.csv')):
@@ -106,6 +109,7 @@ allkeys = set(e['Ortholog_Key']) & hset
 nstud = e.groupby('Ortholog_Key')['Study_ID'].nunique()
 coverage = {
     'union': len(allkeys), 'of': len(hset),
+    'atlas_total': int(e['Ortholog_Key'].nunique()),  # the dashboard's count, incl. mouse genes off the human list
     'union_by_cat': {c: {'seen': sum(sym2cat[k] == c for k in allkeys),
                          'of': int((hm['Matrisome Category'] == c).sum())} for c in CATS},
     'by_study': cov_study,

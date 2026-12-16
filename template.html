@@ -410,7 +410,7 @@ footer a{color:#fff}
           <p>No protein yet passes a formal significance test, and that is a matter of numbers, not weak biology. Each study casts one vote, so the strongest possible evidence is every study agreeing. CTSD rises in all 10 studies that measure it, which would happen by chance about once in 500 tries. But more than a hundred proteins are tested side by side, so a few will look that consistent by luck alone, and the bar for standing out is set higher. With 10 votes, even perfect agreement cannot clear it; about 13 agreeing studies would. Every study added to the atlas raises the ceiling.</p>
           <p>Blood proteins carried into tissue samples rise with age almost everywhere. They are set aside in the matrix-only view and kept in the other, so both readings stay visible.</p>
           <p id="mfine"></p></details>
-        <details class="fold"><summary><h3>The matrisome</h3></summary><p>Gene lists and categories are the <i>Homo sapiens</i> matrisome list (rev. 2014) from <a href="https://sites.google.com/uic.edu/matrisome/">The Matrisome Portal</a>, first defined in Naba et al. 2012, <i>Molecular &amp; Cellular Proteomics</i> 11(4):M111.014647 · <a href="https://doi.org/10.1074/mcp.M111.014647">doi</a></p><p>Figures on the first matrix atlas and the mouse matrisome are from Naba et al. 2016, <i>Matrix Biology</i> 49:10–24 · <a href="https://doi.org/10.1016/j.matbio.2015.06.003">doi</a></p><p>How much of the matrisome has been detected experimentally comes from MatrisomeDB 2.0 by Shao et al. 2023, <i>Nucleic Acids Research</i> 51:D1519–D1530 · <a href="https://doi.org/10.1093/nar/gkac1009">doi</a></p></details>
+        <details class="fold"><summary><h3>The matrisome</h3></summary><p>Gene lists and categories are the <i>Homo sapiens</i> matrisome list (rev. 2014) from <a href="https://sites.google.com/uic.edu/matrisome/">The Matrisome Portal</a>, first defined in Naba et al. 2012, <i>Molecular &amp; Cellular Proteomics</i> 11(4):M111.014647 · <a href="https://doi.org/10.1074/mcp.M111.014647">doi</a></p><p>Figures on the first matrix atlas and the mouse matrisome are from Naba et al. 2016, <i>Matrix Biology</i> 49:10–24 · <a href="https://doi.org/10.1016/j.matbio.2015.06.003">doi</a></p><p>How much of the matrisome has been detected experimentally comes from MatrisomeDB 2.0 by Shao et al. 2023, <i>Nucleic Acids Research</i> 51:D1519–D1530 · <a href="https://doi.org/10.1093/nar/gkac1009">doi</a></p><p id="mcount"></p></details>
       </div>
       <div>
         <details class="fold" open><summary><h3>The eleven studies</h3></summary><ul class="refs" id="refs"></ul></details>
@@ -483,7 +483,7 @@ const COV = D.coverage, KS = D.consensus.screened, organsN = new Set(D.studies.m
 const k1 = KS[0];
 $('#lead').innerHTML = `We know what the matrix is made of, but not how its make-up shifts over a lifetime, and there is still no shared picture of those changes. The atlas brings together ${NS} studies of young and old tissue in ${organsN} organs of humans and mice: they measure <b>${fmt(COV.union)}</b> of the <b>${fmt(NORMAL.n_genes)}</b> human matrix genes, and a handful of proteins move the same way almost everywhere.`;
 const STATS = [[NORMAL.n_genes, 'genes in the human matrisome'], [NS, `studies across ${organsN} organs, human and mouse`],
-  [COV.union, 'matrix genes measured in at least one study'], [COV.genes_by_n_studies[NS] || 0, 'genes measured in every study']];
+  [COV.union, 'human matrix genes measured in at least one study'], [COV.genes_by_n_studies[NS] || 0, 'genes measured in every study']];
 $('#stats').innerHTML = STATS.map(([v, l]) => `<div><dt><span class="cu" data-to="${v}">${fmt(v)}</span></dt><dd>${l}</dd></div>`).join('');
 onceVisible($('#stats'), () => document.querySelectorAll('#stats .cu').forEach(el => countUp(el)), .5);
 
@@ -731,6 +731,7 @@ $('#orgs').innerHTML = ST.map((s, i) => { const o = OR[s.id], tot = o.up + o.dow
 
 /* ---------- sources ---------- */
 $('#refs').innerHTML = ST.map(s => `<li><b>${esc(s.organ)}</b> <span>(${sp(s).toLowerCase()})</span> — ${esc(s.author)} et al. ${s.year}, <i>${esc(s.journal || '')}</i>${s.doi ? ` · <a href="https://doi.org/${esc(s.doi)}">doi</a>` : ''}</li>`).join('');
+$('#mcount').textContent = `The studies measure ${fmt(COV.union)} genes on the human list. The atlas also counts ${COV.atlas_total - COV.union} mouse genes with no direct match on it, ${fmt(COV.atlas_total)} in total.`;
 $('#mfine').textContent = `Fold changes are typical within a study and are not meant to be compared between organs. The intervertebral disc study sampled many sites from one young and one old donor, so it is a strong pattern but a single pair of people.`;
 $('#foot').innerHTML = `The ECM Aging Atlas · ${NS} studies · <i>Homo sapiens</i> matrisome list (rev. 2014) from <a href="https://sites.google.com/uic.edu/matrisome/">The Matrisome Portal</a> (Naba et al. 2012) · detection coverage from MatrisomeDB 2.0 (Shao et al. 2023).<br><br>Built by <a href="https://www.linkedin.com/in/raimbetov/">Rakhan Aimbetov</a> · <a href="https://doi.org/10.5281/zenodo.25187455">doi</a><br><br><a href="#top">Back to top</a>`;
 
